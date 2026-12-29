@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Update Employee</title>
+</head>
+
+<body>
+    <h1>Update Employee</h1>
+
+    <p>
+        Editing:
+        <strong>
+            {{ employee.first_name }}
+            {{ employee.last_name }}
+        </strong>
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Update Employee
+        </button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'home' %}">
+        Cancel and return to Employees
+    </a>
+</body>
+</html>

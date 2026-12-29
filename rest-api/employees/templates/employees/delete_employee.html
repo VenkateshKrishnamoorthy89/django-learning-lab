@@ -1,0 +1,65 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Delete Employee
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-card">
+
+    <h2 class="text-danger">
+        Delete Employee
+    </h2>
+
+    <hr>
+
+    <div class="alert alert-warning">
+
+        Are you sure you want to delete
+
+        <strong>
+
+            {{ employee.first_name }}
+            {{ employee.last_name }}
+
+        </strong>?
+
+    </div>
+
+
+    <p>
+        <strong>Email:</strong>
+        {{ employee.email }}
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        {{ employee.department }}
+    </p>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="btn btn-danger"
+        >
+            Yes, Delete
+        </button>
+
+        <a
+            href="{% url 'home' %}"
+            class="btn btn-secondary"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

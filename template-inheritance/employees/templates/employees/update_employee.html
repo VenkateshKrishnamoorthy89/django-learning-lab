@@ -1,0 +1,38 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Update Employee
+{% endblock %}
+
+
+{% block content %}
+
+<h2>Update Employee</h2>
+
+<p>
+    Editing:
+    <strong>
+        {{ employee.first_name }}
+        {{ employee.last_name }}
+    </strong>
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Update Employee
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'home' %}">
+    Cancel
+</a>
+
+{% endblock %}

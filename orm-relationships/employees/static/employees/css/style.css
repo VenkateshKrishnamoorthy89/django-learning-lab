@@ -1,0 +1,24 @@
+body {
+    background-color: #f5f6f8;
+}
+
+.main-container {
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.page-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.employee-table {
+    margin-top: 20px;
+}
+
+.footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Employee Management System
+        {% endblock %}
+    </title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Employee Management System</h1>
+
+        <nav>
+            <a href="{% url 'home' %}">Employees</a>
+            |
+            <a href="{% url 'add_employee' %}">Add Employee</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Employee Management System</p>
+    </footer>
+
+</body>
+
+</html>

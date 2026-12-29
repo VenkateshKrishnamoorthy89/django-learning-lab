@@ -1,0 +1,100 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Employee Statistics
+{% endblock %}
+
+{% block content %}
+
+<div class="page-card">
+
+    <h2 class="mb-4">Employee Statistics Dashboard</h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5>Total Employees</h5>
+                    <h3>{{ summary.total_employees }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5>Total Payroll</h5>
+                    <h3>
+                        ${{ summary.total_payroll|default_if_none:0|floatformat:2 }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-info text-dark">
+                <div class="card-body">
+                    <h5>Average Salary</h5>
+                    <h3>
+                        ${{ summary.average_salary|default_if_none:0|floatformat:2 }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h4>Department-wise Statistics</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-bordered">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Department</th>
+                    <th>Employees</th>
+                    <th>Total Payroll</th>
+                    <th>Average Salary</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for dept in department_summary %}
+
+                <tr>
+                    <td>{{ dept.department }}</td>
+                    <td>{{ dept.employee_count }}</td>
+                    <td>
+                        ${{ dept.total_payroll|floatformat:2 }}
+                    </td>
+                    <td>
+                        ${{ dept.average_salary|floatformat:2 }}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No employee records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'home' %}" class="btn btn-secondary">
+        Back to Employees
+    </a>
+
+</div>
+
+{% endblock %}
