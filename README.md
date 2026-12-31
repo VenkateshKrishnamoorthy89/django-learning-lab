@@ -1,5 +1,7 @@
 # Django Learning Lab
 
+[![Django checks and tests](https://github.com/VenkateshKrishnamoorthy89/django-learning-lab/actions/workflows/django.yml/badge.svg?branch=main)](https://github.com/VenkateshKrishnamoorthy89/django-learning-lab/actions/workflows/django.yml)
+
 Five independent Django projects follow an employee directory from basic server-rendered CRUD to a REST API. Each has its own dependencies, settings and migrations.
 
 | Project | Source | Topics |
